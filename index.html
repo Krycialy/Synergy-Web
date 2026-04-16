@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synergy Graphics Co.</title>
+    <link rel="icon" type="image/png" href="public/assets/images/logo.png">
+    <link rel="stylesheet" href="public/css/style.css?v=20260401-1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="public/assets/images/logo.png" alt="Synergy Logo" class="logo-img" id="navLogoImg">
+                    <span id="navBrandName">Synergy Graphics Co.</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#mission-vision" class="nav-link">Mission & Vision</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section / Landing Page -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="heroTitle">Transform Your<br><span class="hero-line">Business with <span class="highlight">Synergy.</span></span></h1>
+                <p class="hero-subtitle">A Full Service Large Form Digital Printing Center.</p>
+                <div class="hero-buttons">
+                    <a href="#quote" class="btn btn-primary" id="heroPrimaryBtn">Get a Quote</a>
+                    <a href="#services" class="btn btn-secondary" id="heroSecondaryBtn">View Services</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-illustration">
+                    <img src="public/assets/images/logo.png" alt="Synergy Logo" class="hero-logo" id="heroLogoImg">
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Scroll-Triggered Video Reveal Section -->
+    <section class="video-reveal" id="video-reveal">
+        <div class="video-reveal-atmosphere" aria-hidden="true"></div>
+        <div class="container">
+            <div class="video-reveal-copy" data-animate>
+                <span class="section-tag">Visual Story</span>
+                <h2 class="section-title">See How We Bring Your Ideas to Life</h2>
+            </div>
+
+            <div class="video-reveal-shell" id="videoRevealShell" data-animate>
+                <div class="video-reveal-hint" id="videoRevealHint">Scroll to explore</div>
+                <div class="video-reveal-stage" id="videoRevealStage">
+                    <img
+                        class="video-reveal-thumb"
+                        id="videoRevealThumb"
+                        src="public/assets/images/synergy.png"
+                        alt="Preview of Synergy production workflow"
+                        loading="lazy"
+                    >
+                    <video
+                        class="video-reveal-player"
+                        id="videoRevealPlayer"
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        data-video-src="public/assets/videos/SGCO.mp4"
+                        aria-label="Behind the scenes video of Synergy printing services"
+                    ></video>
+                    <div class="video-reveal-overlay" id="videoRevealOverlay" aria-hidden="true">
+                        <span class="video-reveal-play"><i class="fas fa-play"></i></span>
+                        <p>Precision in every print, detail in every finish.</p>
+                    </div>
+                    <div class="video-reveal-controls" aria-hidden="false">
+                        <button type="button" id="videoRevealSoundToggle" class="video-sound-btn" aria-label="Enable sound">
+                            <i class="fas fa-volume-up"></i>
+                            <span>Enable Sound</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="video-reveal-progress" aria-hidden="true">
+                    <span id="videoRevealProgressFill"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Who We Are</span>
+                <h2 class="section-title" id="aboutSectionTitle">About Synergy</h2>
+                <p class="section-subtitle" id="aboutSectionSubtitle">Building partnerships that matter</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-img-wrapper">
+                        <div class="about-slider" id="aboutImageSlider" aria-label="About section image carousel">
+                            <div class="about-slider-meta" aria-hidden="true">
+                                <span class="about-slider-counter" id="aboutSliderCounter">1 / 1</span>
+                            </div>
+                            <div class="about-slider-track" id="aboutSliderTrack">
+                                <figure class="about-slide is-active">
+                                    <img src="public/assets/images/synergy.png" alt="Synergy Graphics showcase" class="about-img-logo" id="aboutMainImage" loading="lazy">
+                                    <figcaption class="about-slide-caption" aria-live="polite"></figcaption>
+                                </figure>
+                            </div>
+                            <button type="button" class="about-slider-nav prev" id="aboutSliderPrev" aria-label="Previous image">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button type="button" class="about-slider-nav next" id="aboutSliderNext" aria-label="Next image">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                            <div class="about-slider-progress" aria-hidden="true">
+                                <span class="about-slider-progress-fill" id="aboutSliderProgress"></span>
+                            </div>
+                            <div class="about-slider-dots" id="aboutSliderDots" aria-label="Carousel pagination"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3 id="aboutLeadTitle">Your Trusted Business Partner Since 2015</h3>
+                    <div class="about-description-shell">
+                        <span class="about-description-tag" id="aboutDescriptionTag">Why clients choose us</span>
+                        <p id="aboutLeadText" class="about-description lead">Synergy Business Solutions is a leading provider of innovative business services and products designed to help companies thrive in today's competitive landscape. With over 8 years of experience, we've helped hundreds of businesses streamline their operations, increase efficiency, and achieve their goals.</p>
+                        <p id="aboutBodyText" class="about-description body">Our team of dedicated professionals brings together diverse expertise in technology, consulting, and business development. We believe in building long-term partnerships with our clients, understanding their unique challenges, and delivering tailored solutions that drive real results.</p>
+                    </div>
+                    <div class="about-stats" id="aboutStatsGrid">
+                        <div class="stat-item"><h4>500+</h4><p>Happy Clients</p></div>
+                        <div class="stat-item"><h4>8+</h4><p>Years Experience</p></div>
+                        <div class="stat-item"><h4>50+</h4><p>Team Members</p></div>
+                        <div class="stat-item"><h4>98%</h4><p>Success Rate</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and Vision Section -->
+    <section class="mission-vision" id="mission-vision">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Purpose</span>
+                <h2 class="section-title" id="missionVisionSectionTitle">Mission & Vision</h2>
+            </div>
+            <div class="mv-cards">
+                <div class="mv-card mission-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 id="missionTitle">Our Mission</h3>
+                    <p id="missionText">To empower businesses with innovative solutions and exceptional service that drive sustainable growth and success. We are committed to understanding our clients' unique needs and delivering customized strategies that exceed expectations.</p>
+                    <ul class="mv-list" id="missionList">
+                        <li><i class="fas fa-check"></i><span>Deliver exceptional value to our clients</span></li>
+                        <li><i class="fas fa-check"></i><span>Foster innovation and continuous improvement</span></li>
+                        <li><i class="fas fa-check"></i><span>Build lasting partnerships based on trust</span></li>
+                        <li><i class="fas fa-check"></i><span>Maintain the highest standards of integrity</span></li>
+                    </ul>
+                </div>
+                <div class="mv-card vision-card">
+                    <div class="mv-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 id="visionTitle">Our Vision</h3>
+                    <p id="visionText">To be the most trusted and innovative business solutions provider globally, recognized for transforming challenges into opportunities and helping businesses achieve their full potential in an ever-evolving marketplace.</p>
+                    <ul class="mv-list" id="visionList">
+                        <li><i class="fas fa-check"></i><span>Lead the industry in innovation</span></li>
+                        <li><i class="fas fa-check"></i><span>Expand our global reach and impact</span></li>
+                        <li><i class="fas fa-check"></i><span>Create sustainable value for stakeholders</span></li>
+                        <li><i class="fas fa-check"></i><span>Champion ethical business practices</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products products-timeline" id="products">
+        <div class="products-timeline-bg" id="productsTimelineBg" aria-hidden="true"></div>
+        <div class="products-timeline-overlay" aria-hidden="true"></div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">More</span>
+                <h2 class="section-title" id="productsSectionTitle">Our Product and Services</h2>
+                <p class="section-subtitle" id="productsSectionSubtitle">Solutions aligned from concept to final installation</p>
+            </div>
+
+            <div class="products-timeline-shell" id="productsTimeline">
+                <article class="products-timeline-item" data-timeline-index="0">
+                    <div class="products-timeline-card">
+                        <h3 id="productsCardTitle">Stickers and Label Systems</h3>
+                        <p id="productsCardText">Cut-to-size, kiss-cut, and custom adhesive solutions for storefronts, product packaging, event kits, and campaign materials.</p>
+                    </div>
+                </article>
+
+                <article class="products-timeline-item" data-timeline-index="1">
+                    <div class="products-timeline-card">
+                        <h3>PMS and Color-Matched Print</h3>
+                        <p>Brand-first production with calibrated output and Pantone-oriented control to keep color consistency across every large-format run.</p>
+                    </div>
+                </article>
+
+                <article class="products-timeline-item" data-timeline-index="2">
+                    <div class="products-timeline-card">
+                        <h3>Photopaper and Blacklit Displays</h3>
+                        <p>Vivid indoor visuals and illuminated ad panels with sharp details, clean gradients, and premium finish quality.</p>
+                    </div>
+                </article>
+
+                <article class="products-timeline-item" data-timeline-index="3">
+                    <div class="products-timeline-card">
+                        <h3>Tarpaulin and Outdoor Campaigns</h3>
+                        <p>Weather-ready promotional prints for events, construction branding, roadside visibility, and high-traffic advertising.</p>
+                    </div>
+                </article>
+
+                <article class="products-timeline-item" data-timeline-index="4">
+                    <div class="products-timeline-card">
+                        <h3>Blockout and Premium Display Builds</h3>
+                        <p>Durable non-see-through materials for structured exhibits, retail walls, and polished branded environments.</p>
+                        <div class="products-timeline-actions">
+                            <a href="#quote" class="btn btn-primary">Get a Quote</a>
+                            <button class="division-link" onclick="openDivisionModal('products')">Learn More <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What We Offer</span>
+                <h2 class="section-title" id="servicesSectionTitle">Our Printing Services</h2>
+                <p class="section-subtitle" id="servicesSectionSubtitle">Premium printing and sticker solutions for every need</p>
+            </div>
+
+            <!-- Admin-Managed Services Template -->
+            <div class="service-tabs-wrapper">
+                <div class="service-tabs" id="serviceTabs">
+                    <button class="tab-btn active" onclick="switchTab('stickers')">Stickers</button>
+                    <button class="tab-btn" onclick="switchTab('pms')">PMS</button>
+                    <button class="tab-btn" onclick="switchTab('photopaper')">Photopaper & Blacklit</button>
+                    <button class="tab-btn" onclick="switchTab('tarpaulin')">Tarpaulin</button>
+                    <button class="tab-btn" onclick="switchTab('blockout')">Blockout</button>
+                </div>
+            </div>
+
+            <div id="stickers-tab" class="tab-content active">
+                <div class="products-showcase-grid"></div>
+            </div>
+
+            <div id="pms-tab" class="tab-content">
+                <div class="products-showcase-grid"></div>
+            </div>
+
+            <div id="photopaper-tab" class="tab-content">
+                <div class="products-showcase-grid"></div>
+            </div>
+
+            <div id="tarpaulin-tab" class="tab-content">
+                <div class="products-showcase-grid"></div>
+            </div>
+
+            <div id="blockout-tab" class="tab-content">
+                <div class="products-showcase-grid"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Detail Modal -->
+    <div id="serviceModal" class="modal" tabindex="0">
+        <div class="modal-content service-detail-modal">
+            <div class="modal-header">
+                <div class="service-modal-title-wrap">
+                    <span class="service-modal-kicker">Printing Service</span>
+                    <h2 id="modalServiceTitle">Service Details</h2>
+                </div>
+                <button class="modal-close" onclick="closeServiceModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="modalServiceContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="openQuoteModalFromDetails()">Get Quote Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal for Quote Submission -->
+    <div id="quoteSuccessModal" class="modal">
+        <div class="modal-content success-modal-content">
+            <div class="success-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            <div class="success-modal-body">
+                <h2>Success!</h2>
+                <p id="successMessage">Your quote request has been submitted successfully! We'll get back to you within 24 hours.</p>
+                <button class="btn btn-success-close" onclick="closeQuoteSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal for Contact Submission -->
+    <div id="contactSuccessModal" class="modal">
+        <div class="modal-content success-modal-content">
+            <div class="success-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            <div class="success-modal-body">
+                <h2>Success!</h2>
+                <p id="contactSuccessMessage">Your message has been sent successfully! We'll get back to you within 24 hours.</p>
+                <button class="btn btn-success-close" onclick="closeContactSuccessModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote Request Modal -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content quote-request-modal">
+            <div class="modal-header">
+                <div class="quote-modal-title-wrap">
+                    <span class="quote-modal-kicker">Fast Response</span>
+                    <h2>Request Quote</h2>
+                </div>
+                <button class="modal-close" onclick="closeQuoteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceQuoteForm" class="quote-modal-form">
+                    <div class="form-group quote-service-type-group">
+                        <label for="serviceQuoteService">Service Type</label>
+                        <input type="text" id="serviceQuoteService" name="serviceType" class="form-control" readonly style="background: #f0f0f0;">
+                    </div>
+
+                    <div class="quote-modal-grid">
+                        <div class="form-group">
+                            <label for="serviceQuoteName">Full Name</label>
+                            <input type="text" id="serviceQuoteName" name="fullName" class="form-control" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceQuoteCompany">Company</label>
+                            <input type="text" id="serviceQuoteCompany" name="company" class="form-control" placeholder="Your company name">
+                        </div>
+                    </div>
+
+                    <div class="quote-modal-grid">
+                        <div class="form-group">
+                            <label for="serviceQuoteEmail">Email Address</label>
+                            <input type="email" id="serviceQuoteEmail" name="email" class="form-control" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceQuotePhone">Phone Number</label>
+                            <input type="tel" id="serviceQuotePhone" name="phone" class="form-control" placeholder="+1 (555) 000-0000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceQuoteDetails">Project Details</label>
+                        <textarea id="serviceQuoteDetails" name="message" class="form-control" rows="4" placeholder="Tell us about your project..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary quote-submit-btn">Submit Quote Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Divisions Modal -->
+    <div id="divisionModal" class="modal">
+        <div class="modal-content division-modal-content">
+            <div class="modal-header">
+                <h2 id="divisionModalTitle">Division Details</h2>
+                <button class="modal-close" onclick="closeDivisionModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="division-modal-layout">
+                    <div class="division-modal-content-area">
+                        <div class="division-modal-toolbar">
+                            <div id="divisionModalFilters" class="division-modal-filters" role="tablist" aria-label="Service categories"></div>
+                            <div class="division-scroll-progress" aria-hidden="true">
+                                <span id="divisionScrollProgressFill"></span>
+                            </div>
+                        </div>
+                        <div id="divisionModalListWrapper" class="division-modal-list-wrapper">
+                            <div id="divisionModalList" class="division-modal-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#quote" class="btn btn-primary" onclick="closeDivisionModal()">Get a Quote</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="testimonialsSectionTitle">What They Think About Us</h2>
+            </div>
+            <div class="testimonials-wrapper" id="testimonialsWrapper">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Synergy transformed our business operations completely. Their SynergyFlow product helped us automate 80% of our manual processes, saving countless hours and significantly reducing errors. The team is professional, responsive, and truly cares about our success."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Anonymous</h4>
+                            <p>CEO, TechStart Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Working with Synergy has been a game-changer for our company. Their consulting services helped us identify key growth opportunities, and their implementation support ensured we achieved our goals. Highly recommend their services!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Anonymous</h4>
+                            <p>Operations Director, Global Logistics</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The cloud migration project was seamless thanks to Synergy's expertise. They handled everything from planning to execution, and our systems are now faster, more secure, and scalable. Excellent work!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>Anonymous</h4>
+                            <p>CTO, FinanceHub</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="faqSectionTitle">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-container" id="faqContainer">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What types of businesses do you work with?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We work with businesses of all sizes across various industries, from startups to enterprise-level organizations. Our solutions are tailored to meet the specific needs of each client, whether you're in technology, finance, healthcare, retail, or any other sector.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does a typical project take?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Project timelines vary depending on scope and complexity. Small projects may take 2-4 weeks, while larger implementations can span several months. After our initial consultation, we'll provide you with a detailed timeline and milestones for your specific project.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer ongoing support after project completion?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer comprehensive support and maintenance packages to ensure your solutions continue to perform optimally. Our 24/7 support team is available to address any issues, provide updates, and help you maximize the value of your investment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is your pricing structure?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our pricing is customized based on your specific needs and project requirements. We offer flexible pricing models including project-based, monthly subscriptions, and retainer arrangements. Contact us for a personalized quote that fits your budget and goals.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I try your products before purchasing?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We offer free demos and trial periods for all our products. This allows you to experience the features firsthand and ensure they meet your requirements before making a commitment. Request a demo through our quote form to get started.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do you ensure data security and privacy?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Security is our top priority. We implement industry-standard encryption, regular security audits, compliance with GDPR and other regulations, and follow best practices for data protection. All our solutions include robust security features to keep your business data safe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <h2 id="ctaTitle">Ready to Transform Your Business?</h2>
+                <p id="ctaSubtitle">Trusted by leading companies, Synergy Graphics drives sustainable business growth.</p>
+                <a href="#quote" class="btn btn-cta" id="ctaButton">GET STARTED</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get a Quote Section -->
+    <section class="quote" id="quote">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" id="quoteSectionTitle">Get a Quote</h2>
+            </div>
+            <div class="quote-wrapper">
+                <div class="quote-info">
+                    <div class="quote-info-header">
+                        <span class="quote-kicker">Fast, clear, and reliable</span>
+                        <h3>Planning Your Print Project Starts Here</h3>
+                        <p class="quote-lead">Share your requirements and our team will provide a clear quote with recommended materials, finishing options, and timeline.</p>
+                    </div>
+                    <div class="quote-feature-grid">
+                        <article class="quote-feature-card">
+                            <div class="quote-feature-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div>
+                                <h4>Material Guidance</h4>
+                                <p>We help you pick the best substrate, lamination, and finish.</p>
+                            </div>
+                        </article>
+                        <article class="quote-feature-card">
+                            <div class="quote-feature-icon"><i class="fas fa-calculator"></i></div>
+                            <div>
+                                <h4>Transparent Pricing</h4>
+                                <p>Detailed and easy-to-understand costing with no hidden fees.</p>
+                            </div>
+                        </article>
+                        <article class="quote-feature-card">
+                            <div class="quote-feature-icon"><i class="fas fa-stopwatch"></i></div>
+                            <div>
+                                <h4>Quick Turnaround</h4>
+                                <p>Production timeline estimates based on your required deadline.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="quote-badges">
+                        <span class="quote-badge"><i class="fas fa-clock"></i> 24h Response</span>
+                        <span class="quote-badge"><i class="fas fa-shield-alt"></i> Quality Guaranteed</span>
+                        <span class="quote-badge"><i class="fas fa-truck"></i> Nationwide Service</span>
+                    </div>
+                </div>
+                <div class="quote-form-wrapper">
+                    <div class="quote-form-header">
+                        <h3>REQUEST A QUOTE</h3>
+                        <p>Fill out all fields with *</p>
+                    </div>
+                    <form class="quote-form" id="quoteForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" placeholder="Your company name">
+                        </div>
+                        <div class="form-group">
+                            <label for="serviceType">Service/Product Needed *</label>
+                            <select id="serviceType" name="serviceType" required>
+                                <option value="">Select a service or product</option>
+                                <option value="billboards">Billboards</option>
+                                <option value="banners">Banners</option>
+                                <option value="streamers">Streamers</option>
+                                <option value="front-lit-posters">Front Lit Posters</option>
+                                <option value="backlit-posters">Backlit Posters</option>
+                                <option value="stickers">Stickers (Outdoor and Indoor)</option>
+                                <option value="panaflex-signages">Panaflex Signages</option>
+                                <option value="wall-murals">Wall Murals</option>
+                                <option value="fleet-van-graphic">Fleet Van Graphic</option>
+                                <option value="standees">Standees</option>
+                                <option value="promo-booths">Promo Booths</option>
+                                <option value="display-modules-banner-stands">Display Modules and Banner Stands</option>
+                                <option value="fabrication-signages">Fabrication Signages</option>
+                                <option value="installation-mounting">Installation and Mounting</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Project Details *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project, goals, and any specific requirements..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit">
+                            <span>Submit Request</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <p class="form-note">* Required fields. We respect your privacy and will never share your information.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="contact-cta" id="contact">
+        <div class="contact-cta-decoration contact-cta-decoration-1"></div>
+        <div class="container">
+            <div class="contact-cta-content">
+                <div class="contact-cta-card">
+                    <div class="contact-cta-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h2 id="contactTitle">Got questions?</h2>
+                    <button class="btn btn-message" onclick="openContactModal()">
+                        <i class="fas fa-envelope"></i>
+                        <span id="contactButtonText">SEND MESSAGE</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-overlay" onclick="closeContactModal()"></div>
+        <div class="contact-modal-content">
+            <div class="contact-modal-header">
+                <div class="contact-modal-logo">
+                    <img src="public/assets/images/logo.png" alt="Synergy Logo" class="modal-logo-img" id="contactModalLogo">
+                </div>
+                <h2>Contact Us!</h2>
+                <p>Fill in the form below to send us a message</p>
+                <button class="contact-modal-close" onclick="closeContactModal()">&times;</button>
+            </div>
+            <form class="contact-modal-form" id="contactForm">
+                <div class="modal-form-group">
+                    <input type="text" id="contactName" name="contactName" placeholder="Name" required>
+                </div>
+                <div class="modal-form-group">
+                    <input type="email" id="contactEmail" name="contactEmail" placeholder="Email" required>
+                </div>
+                <div class="modal-form-group">
+                    <input type="text" id="contactSubject" name="contactSubject" placeholder="Subject" required>
+                </div>
+                <div class="modal-form-group">
+                    <textarea id="contactMessage" name="contactMessage" placeholder="Type your message here" rows="5" required></textarea>
+                </div>
+                <div class="contact-modal-buttons">
+                    <button type="submit" class="btn btn-modal-send">
+                        <span>Send</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="reset" class="btn btn-modal-reset">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Legal Modal -->
+    <div id="legalModal" class="modal">
+        <div class="modal-content" style="max-width: 760px; max-height: 86vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 id="legalModalTitle">Privacy Policy</h2>
+                <button class="modal-close" onclick="closeLegalModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="legalModalBody">
+                <p>Loading policy...</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="closeLegalModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="public/assets/images/logo.png" alt="Synergy Logo" class="footer-logo-img" id="footerLogoImg">
+                        <span id="footerBrandName">Synergy Graphics Co.</span>
+                    </div>
+                    <p id="footerBrandDescription">Transforming businesses through innovative solutions and exceptional service.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="far fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#mission-vision">Mission &amp; Vision</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">#57 King Center Bldg Sgt. Rivera St Brgy. Manresa Quezon City</span></li>
+                        <li><i class="fas fa-phone"></i> <span id="footerPhone">+63912345678</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p id="footerCopyright">&copy; 2026 Synergy Graphics Co.</p>
+                <p id="footerRights">All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#" onclick="openLegalModal('privacy'); return false;">Privacy Policy</a>
+                    <a href="#" onclick="openLegalModal('terms'); return false;">Terms of Service</a>
+                    <a href="public/admin-login.html">Admin</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+    <script src="public/js/script.js?v=20260404-8"></script>
+</body>
+</html>

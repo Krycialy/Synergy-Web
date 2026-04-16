@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Synergy Business Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        /* ADMIN LOGIN SPECIFIC STYLES */
+        .admin-login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            position: relative;
+            padding: 20px;
+        }
+
+        .admin-login-page::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            top: -50%;
+            right: -50%;
+            background: none;
+            animation: none;
+        }
+
+        .admin-login-page::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            background: none;
+            border-radius: 50%;
+            animation: none;
+        }
+
+        .admin-login-container {
+            background: #ffffff;
+            padding: 0;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+            max-width: 880px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: none;
+            overflow: hidden;
+            display: flex;
+            min-height: 520px;
+        }
+
+        .admin-login-left {
+            background: linear-gradient(135deg, #5f78ca 0%, #1d3782 50%, #bb4040 100%);
+            padding: 36px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 41%;
+            min-height: 520px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admin-login-left .home-icon {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 3;
+            display: none;
+        }
+
+        .admin-login-left .home-icon a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .admin-login-left .home-icon a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .admin-login-left::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.12), transparent 45%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .admin-login-left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, rgba(220, 38, 38, 0.12) 100%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .admin-login-brand {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .admin-login-brand img {
+            width: 96px;
+            height: 96px;
+            filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.2));
+            animation: none;
+            flex-shrink: 0;
+            margin-bottom: 8px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .admin-login-brand h1 {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .admin-login-brand p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .admin-login-note {
+            position: absolute;
+            bottom: 24px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.92rem;
+            font-style: italic;
+            z-index: 2;
+        }
+
+        .admin-login-right {
+            padding: 58px 36px 44px;
+            width: 59%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .admin-login-right h2 {
+            color: var(--text-dark);
+            font-size: 2 rem;
+            margin-bottom: 6px;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        .admin-login-right > p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            font-size: 1rem;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .admin-login-form {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.92rem;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon input {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            border: 1px solid #b8c0cc;
+            border-radius: 2px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #ffffff;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+            padding-left: 16px;
+        }
+
+        .form-group input::placeholder {
+            color: #a0aec0;
+            opacity: 0.95;
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            left: auto;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #64748b;
+            font-size: 0.95rem;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            padding: 4px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            transition: all 0.2s ease;
+        }
+
+        .password-toggle-btn i {
+            position: static;
+            transform: none;
+            color: inherit;
+            pointer-events: none;
+        }
+
+        #password {
+            padding-right: 42px;
+        }
+
+        .password-toggle-btn:hover {
+            color: #1e40af;
+            background: rgba(30, 64, 175, 0.08);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password {
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            font-size: 0.88rem;
+        }
+
+        .forgot-password:hover {
+            color: #dc2626;
+        }
+
+        .forgot-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .forgot-modal.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .forgot-modal-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.25s ease;
+        }
+
+        .forgot-modal-header {
+            padding: 20px 22px;
+            background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 55%, #dc2626 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .forgot-modal-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .forgot-close {
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .forgot-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .forgot-modal-body {
+            padding: 22px;
+        }
+
+        .forgot-modal-body p {
+            margin: 0 0 16px;
+            color: var(--text-light);
+            font-size: 0.92rem;
+        }
+
+        .forgot-inline-alert {
+            display: none;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+            border-left: 4px solid;
+            line-height: 1.45;
+        }
+
+        .forgot-inline-alert.show {
+            display: block;
+        }
+
+        .forgot-inline-alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left-color: #ef4444;
+        }
+
+        .forgot-inline-alert.success {
+            background: #ecfdf5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+
+        .forgot-modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-forgot-cancel,
+        .btn-forgot-submit {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            min-height: 44px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-forgot-cancel {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-forgot-cancel:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-forgot-submit {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 18px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-forgot-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 22px rgba(220, 38, 38, 0.28);
+        }
+
+        .btn-forgot-submit:disabled,
+        .btn-forgot-cancel:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .btn-login {
+            width: 76%;
+            margin: 0 auto;
+            padding: 11px;
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 2px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: filter 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: none;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: none;
+        }
+
+        .btn-login:hover::before {
+            width: 0;
+            height: 0;
+        }
+
+        .btn-login:hover {
+            transform: none;
+            filter: brightness(0.95);
+        }
+
+        .btn-login:active {
+            transform: none;
+        }
+
+        .back-to-home {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 14px;
+        }
+
+        .back-to-home a {
+            color: #1e40af;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 8px 12px;
+            background: #ffffff;
+        }
+
+        .back-to-home a:hover {
+            color: #dc2626;
+            border-color: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+            border-left: 4px solid;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left-color: #ef4444;
+        }
+
+        .alert.success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left-color: #10b981;
+        }
+
+        .alert.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left-color: #3b82f6;
+        }
+
+        .demo-credentials {
+            background: linear-gradient(135deg, #f0f9ff 0%, #eff6ff 100%);
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            font-size: 0.9rem;
+            border: 2px solid #dbeafe;
+        }
+
+        .demo-credentials h4 {
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-credentials p {
+            margin: 6px 0;
+            color: #0c4a6e;
+            font-weight: 500;
+        }
+
+        .demo-credentials code {
+            background: var(--white);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .admin-login-container {
+                display: block;
+                min-height: auto;
+            }
+
+            .admin-login-left {
+                display: none;
+            }
+
+            .admin-login-right {
+                width: 100%;
+                padding: 40px 30px;
+            }
+
+            .admin-login-right h2 {
+                font-size: 1.9rem;
+            }
+
+            .btn-login {
+                padding: 13px;
+                font-size: 1rem;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-login-right {
+                padding: 30px 20px;
+            }
+
+            .admin-login-right h2 {
+                font-size: 1.3rem;
+            }
+
+            .demo-credentials {
+                padding: 15px;
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-login-page">
+        <div class="admin-login-container">
+            <div class="admin-login-left">
+                <div class="home-icon">
+                    <a href="../index.html">
+                        <i class="bi bi-house"></i>
+                    </a>
+                </div>
+                <div class="admin-login-brand">
+                    <img src="assets/images/logo.png" alt="Synergy Logo">
+                    <h1>Synergy Graphics Co.</h1>
+                    <p>Secure Admin Access</p>
+                </div>
+                <p class="admin-login-note">*Manage your business with confidence*</p>
+            </div>
+
+            <div class="admin-login-right">
+                <div class="back-to-home">
+                    <a href="../index.html" aria-label="Go to homepage">
+                        <i class="bi bi-house-door-fill"></i>
+                        <span>Home</span>
+                    </a>
+                </div>
+
+                <h2>Welcome back, Admin!</h2>
+                <p>Sign in to access the admin dashboard</p>
+
+                <div class="alert" id="alertBox"></div>
+
+                <form class="admin-login-form" id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="username" name="username" required autocomplete="username" placeholder="Enter your username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                            <button type="button" class="password-toggle-btn" id="togglePassword" aria-label="Show password" title="Show password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <span>Login</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="forgot-modal" id="forgotModal" aria-hidden="true">
+        <div class="forgot-modal-card" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+            <div class="forgot-modal-header">
+                <h3 id="forgotPasswordTitle">Reset Admin Password</h3>
+                <button type="button" class="forgot-close" id="forgotCloseBtn" aria-label="Close reset password dialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="forgot-modal-body">
+                <p>Enter your admin username and registered email. A temporary password will be generated.</p>
+                <div class="forgot-inline-alert" id="forgotAlert"></div>
+
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label for="forgotUsername">Username</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="forgotUsername" name="forgotUsername" required placeholder="Enter admin username" autocomplete="username">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forgotEmail">Email</label>
+                        <div class="input-with-icon">
+                            <input type="email" id="forgotEmail" name="forgotEmail" required placeholder="Enter registered email" autocomplete="email">
+                        </div>
+                    </div>
+
+                    <div class="forgot-modal-actions">
+                        <button type="button" class="btn-forgot-cancel" id="forgotCancelBtn">Cancel</button>
+                        <button type="submit" class="btn-forgot-submit" id="forgotSubmitBtn">Generate Temporary Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password Toggle
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        function setPasswordVisibility(visible) {
+            if (!passwordInput || !togglePassword) return;
+
+            const type = visible ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+            togglePassword.setAttribute('title', visible ? 'Hide password' : 'Show password');
+
+            const icon = togglePassword.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-eye', !visible);
+                icon.classList.toggle('fa-eye-slash', visible);
+            }
+        }
+
+        togglePassword.addEventListener('click', function() {
+            const isVisible = passwordInput.getAttribute('type') === 'text';
+            setPasswordVisibility(!isVisible);
+        });
+
+        // Login Form Submission
+        const loginForm = document.getElementById('adminLoginForm');
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loginBtn = loginForm.querySelector('button[type="submit"]');
+            const originalBtnText = loginBtn.innerHTML;
+
+            // Validate empty fields
+            if (!username || !password) {
+                showAlert('error', 'Please enter both username and password.');
+                const container = document.querySelector('.admin-login-right');
+                container.classList.add('shake');
+                setTimeout(() => {
+                    container.classList.remove('shake');
+                }, 500);
+                return;
+            }
+
+            // Show loading state
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+            // Send login request to backend
+            const formData = new FormData();
+            formData.append('action', 'login');
+            formData.append('username', username);
+            formData.append('password', password);
+
+            console.log('🔐 LOGIN ATTEMPT:');
+            console.log('  Username:', username);
+            console.log('  Password length:', password.length);
+            console.log('  FormData contents:');
+            for (let pair of formData.entries()) {
+                console.log(`    ${pair[0]}: ${pair[0] === 'password' ? pair[1].length + ' chars' : pair[1]}`);
+            }
+            console.log('  Sending to: ../src/handlers/admin-auth.php');
+
+            fetch('../src/handlers/admin-auth.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('📡 Response received:');
+                console.log('  Status:', response.status);
+                console.log('  OK:', response.ok);
+                console.log('  Content-Type:', response.headers.get('content-type'));
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('📦 Parsed JSON response:', data);
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalBtnText;
+
+                if (!data.success) {
+                    console.error('❌ Login failed. Backend returned success=false');
+                    console.log('  Message:', data.message);
+                    showAlert('error', data.message || 'Login failed. Please try again.');
+                    // Shake animation
+                    const container = document.querySelector('.admin-login-right');
+                    container.classList.add('shake');
+                    setTimeout(() => {
+                        container.classList.remove('shake');
+                    }, 500);
+                    return;
+                }
+
+                console.log('✅ Login successful!');
+                console.log('  Admin ID:', data.admin.id);
+                console.log('  Username:', data.admin.username);
+
+                // Store session with admin data
+                const sessionData = {
+                    admin_id: data.admin.id,
+                    username: data.admin.username,
+                    full_name: data.admin.full_name,
+                    email: data.admin.email,
+                    timestamp: Date.now()
+                };
+
+                sessionStorage.setItem('adminSession', JSON.stringify(sessionData));
+                console.log('💾 Session stored in sessionStorage');
+
+                showAlert('success', 'Login successful! Redirecting to dashboard...');
+
+                // Redirect to admin dashboard
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.php?v=20260404-1';
+                }, 1500);
+            })
+            .catch(error => {
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = originalBtnText;
+                console.error('🚨 FETCH ERROR:', error);
+                console.error('  Error message:', error.message);
+                console.error('  Error stack:', error.stack);
+                showAlert('error', 'Connection error: ' + error.message);
+                const container = document.querySelector('.admin-login-right');
+                container.classList.add('shake');
+                setTimeout(() => {
+                    container.classList.remove('shake');
+                }, 500);
+            });
+        });
+
+        // Show Alert Function
+        function showAlert(type, message) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.className = `alert ${type}`;
+            alertBox.classList.add('show');
+            alertBox.textContent = message;
+            alertBox.classList.add('show');
+
+            setTimeout(() => {
+                alertBox.classList.remove('show');
+            }, 5000);
+        }
+
+        // Shake Animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Check if already logged in
+        const adminSession = sessionStorage.getItem('adminSession') || localStorage.getItem('adminSession');
+        if (adminSession) {
+            const session = JSON.parse(adminSession);
+
+            // Remove legacy persistent sessions from previous remember-me logic.
+            localStorage.removeItem('adminSession');
+
+            if (sessionStorage.getItem('adminSession')) {
+                showAlert('info', 'You are already logged in. Redirecting...');
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.php?v=20260404-1';
+                }, 1500);
+            }
+        }
+
+        // Forgot Password Modal UI
+        const forgotPasswordLink = document.querySelector('.forgot-password');
+        const forgotModal = document.getElementById('forgotModal');
+        const forgotCloseBtn = document.getElementById('forgotCloseBtn');
+        const forgotCancelBtn = document.getElementById('forgotCancelBtn');
+        const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+        const forgotAlert = document.getElementById('forgotAlert');
+        const forgotSubmitBtn = document.getElementById('forgotSubmitBtn');
+        const forgotUsernameInput = document.getElementById('forgotUsername');
+        const forgotEmailInput = document.getElementById('forgotEmail');
+
+        function openForgotModal() {
+            forgotModal.classList.add('show');
+            forgotModal.setAttribute('aria-hidden', 'false');
+            forgotPasswordForm.reset();
+            hideForgotAlert();
+            setTimeout(() => {
+                forgotUsernameInput.focus();
+            }, 30);
+        }
+
+        function closeForgotModal() {
+            forgotModal.classList.remove('show');
+            forgotModal.setAttribute('aria-hidden', 'true');
+            forgotSubmitBtn.disabled = false;
+            forgotCancelBtn.disabled = false;
+        }
+
+        function showForgotAlert(type, message) {
+            forgotAlert.className = `forgot-inline-alert ${type} show`;
+            forgotAlert.textContent = message;
+        }
+
+        function hideForgotAlert() {
+            forgotAlert.className = 'forgot-inline-alert';
+            forgotAlert.textContent = '';
+        }
+
+        forgotPasswordLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            openForgotModal();
+        });
+
+        forgotCloseBtn.addEventListener('click', closeForgotModal);
+        forgotCancelBtn.addEventListener('click', closeForgotModal);
+
+        forgotModal.addEventListener('click', function(e) {
+            if (e.target === forgotModal) {
+                closeForgotModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && forgotModal.classList.contains('show')) {
+                closeForgotModal();
+            }
+        });
+
+        forgotPasswordForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = forgotUsernameInput.value.trim();
+            const email = forgotEmailInput.value.trim();
+
+            if (!username || !email) {
+                showForgotAlert('error', 'Username and email are required.');
+                return;
+            }
+
+            forgotSubmitBtn.disabled = true;
+            forgotCancelBtn.disabled = true;
+            const originalSubmitText = forgotSubmitBtn.innerHTML;
+            forgotSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+            hideForgotAlert();
+
+            const formData = new FormData();
+            formData.append('action', 'forgot-password');
+            formData.append('username', username);
+            formData.append('email', email);
+
+            fetch('../src/handlers/admin-auth.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                forgotSubmitBtn.disabled = false;
+                forgotCancelBtn.disabled = false;
+                forgotSubmitBtn.innerHTML = originalSubmitText;
+
+                if (!data.success) {
+                    showForgotAlert('error', data.message || 'Failed to reset password.');
+                    return;
+                }
+
+                showForgotAlert(
+                    'success',
+                    `Temporary password: ${data.temporary_password}. Please log in and change it immediately.`
+                );
+            })
+            .catch(error => {
+                forgotSubmitBtn.disabled = false;
+                forgotCancelBtn.disabled = false;
+                forgotSubmitBtn.innerHTML = originalSubmitText;
+                showForgotAlert('error', 'Reset failed: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>
